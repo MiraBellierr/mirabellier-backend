@@ -23,8 +23,13 @@ const readline = require("readline");
 
 const PIXIV_TOKEN_URL = "https://oauth.secure.pixiv.net/auth/token";
 const PIXIV_CLIENT_ID = "MOBrBDS8blbauoSck0ZfDbtuzpyT";
-const PIXIV_CLIENT_SECRET = "lsACyCD94FhDUtGTXi3QzcFE2uU1hqtDaKeqrdwj";
+const PIXIV_CLIENT_SECRET = process.env.PIXIV_CLIENT_SECRET || "";
 const USER_AGENT = "PixivIOSApp/7.13.3 (iOS 14.6; iPhone13,2)";
+
+if (!PIXIV_CLIENT_SECRET) {
+  console.error("Set PIXIV_CLIENT_SECRET to the Pixiv mobile-app OAuth client secret before running this script.");
+  process.exit(1);
+}
 
 function ask(question, { hidden = false } = {}) {
   const rl = readline.createInterface({
